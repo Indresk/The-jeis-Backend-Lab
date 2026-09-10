@@ -43,7 +43,6 @@ class ContactMessageController extends Controller
         $validated = $validator->validated();
 
         $contactMessage = ContactMessage::create($validated);
-
         // Create a new notification for the contact message
         $notifications = Notification::create([
             'type' => 'contact',
@@ -53,7 +52,7 @@ class ContactMessageController extends Controller
         ]);
 
 
-    
+
         return back()->with('status', t('contacts.success.saved'))->with('open_contact_modal', true);
     }
 }

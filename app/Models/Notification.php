@@ -12,4 +12,7 @@ class Notification extends Model
         'message',
         'visibility_status',
     ];
+    protected $casts = [
+        'visibility_status' => 'boolean',
+    ];
 }
