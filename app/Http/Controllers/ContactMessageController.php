@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Mail;
 use App\Mail\contactMail;
 use App\Models\Notification;
-
+use Illuminate\Support\Facades\DB;
 
 
 
@@ -43,15 +43,14 @@ class ContactMessageController extends Controller
         $validated = $validator->validated();
 
         $contactMessage = ContactMessage::create($validated);
+
         // Create a new notification for the contact message
         $notifications = Notification::create([
             'type' => 'contact',
             'title' => $validated['subject'],
             'message' => $validated['message'],
-            'visibility_status' => true,
+            'visibility_status' => DB::raw('true'), // <-- Usa DB::raw aquí
         ]);
-
-
 
         return back()->with('status', t('contacts.success.saved'))->with('open_contact_modal', true);
     }
